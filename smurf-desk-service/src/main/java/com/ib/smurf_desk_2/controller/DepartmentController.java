@@ -34,8 +34,11 @@ public class DepartmentController {
 
     @PostMapping
     @Operation(summary = "Создать отдел")
-    public ResponseEntity<DepartmentResponse> create(@Valid @RequestBody SaveDepartmentRequest request) {
-        DepartmentResponse response = service.create(request);
+    public ResponseEntity<DepartmentResponse> create(
+        @Valid @RequestBody SaveDepartmentRequest request,
+        @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey
+    ) {
+        DepartmentResponse response = service.create(request, idempotencyKey);
         return ResponseEntity.created(URI.create("/api/v1/departments/" + response.getId())).body(response);
     }
 

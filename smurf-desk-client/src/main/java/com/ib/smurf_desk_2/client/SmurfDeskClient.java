@@ -67,6 +67,12 @@ public class SmurfDeskClient {
         return restClient.post().uri(DEPARTMENTS).body(request).retrieve().body(DepartmentResponse.class);
     }
 
+    public DepartmentResponse createDepartment(SaveDepartmentRequest request, String idempotencyKey) {
+        return restClient.post().uri(DEPARTMENTS)
+            .header("Idempotency-Key", Objects.requireNonNull(idempotencyKey, "idempotencyKey"))
+            .body(request).retrieve().body(DepartmentResponse.class);
+    }
+
     public DepartmentResponse updateDepartment(UUID id, SaveDepartmentRequest request) {
         return restClient.put().uri(DEPARTMENTS + "/{id}", id).body(request).retrieve().body(DepartmentResponse.class);
     }

@@ -1,12 +1,16 @@
 package com.ib.smurf_desk_2.service;
+
 import com.ib.smurf_desk_2.db.entity.Smurf;
 import com.ib.smurf_desk_2.db.repository.DepartmentRepository;
 import com.ib.smurf_desk_2.db.repository.SmurfRepository;
-import com.ib.smurf_desk_2.smurf.*;
+import com.ib.smurf_desk_2.mapper.SmurfMapper;
+import com.ib.smurf_desk_2.smurf.SaveSmurfRequest;
+import com.ib.smurf_desk_2.smurf.SmurfResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.http.*;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -15,42 +19,58 @@ import java.util.UUID;
 public class SmurfService {
     private final SmurfRepository smurfs;
     private final DepartmentRepository departments;
-    public SmurfService(SmurfRepository smurfs, DepartmentRepository departments) {
+    private final SmurfMapper mapper;
+
+    public SmurfService(SmurfRepository smurfs, DepartmentRepository departments, SmurfMapper mapper) {
         this.smurfs = smurfs;
         this.departments = departments;
+        this.mapper = mapper;
     }
+
     public List<SmurfResponse> list() {
-        return smurfs.findAll().stream().map(this::response).toList();
+        return smurfs.findAll().stream().map(mapper::toResponse).toList();
     }
+
+    public List<SmurfResponse> listByDepartmentAndProfession(UUID departmentId, String profession) {
+        if (!departments.existsById(departmentId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Отдел не найден");
+        }
+        if (profession == null || profession.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Укажите профессию");
+        }
+        return smurfs.findByDepartmentIdAndProfessionIgnoreCase(departmentId, profession.trim())
+            .stream().map(mapper::toResponse).toList();
+    }
+
     public SmurfResponse get(UUID id) {
-        return response(find(id));
+        return mapper.toResponse(find(id));
     }
+
     public SmurfResponse create(SaveSmurfRequest request) {
         Smurf smurf = new Smurf();
-        apply(smurf, request); smurfs.saveAndFlush(smurf);
-        return response(smurf);
+        apply(smurf, request);
+        smurfs.saveAndFlush(smurf);
+        return mapper.toResponse(smurf);
     }
+
     public SmurfResponse update(UUID id, SaveSmurfRequest request) {
         Smurf smurf = find(id);
         apply(smurf, request);
-        return response(smurfs.save(smurf));
+        return mapper.toResponse(smurfs.save(smurf));
     }
+
     public void delete(UUID id) {
         smurfs.delete(find(id));
     }
+
     private Smurf find(UUID id) {
-        return smurfs.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Смурфик не найден"));
+        return smurfs.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Смурфик не найден"));
     }
+
     private void apply(Smurf smurf, SaveSmurfRequest request) {
-        smurf.setName(request.getName());
-        smurf.setLogin(request.getLogin());
-        smurf.setDateOfHire(request.getDateOfHire());
-        smurf.setRating(request.getRating());
+        mapper.updateEntity(request, smurf);
         smurf.setDepartment(request.getDepartmentId() == null ? null : departments.findById(request.getDepartmentId())
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Отдел не найден")));
-    }
-    private SmurfResponse response(Smurf s) {
-        return new SmurfResponse(s.getId(), s.getName(), s.getPersonnelNumber(), s.getLogin(), s.getDateOfHire(),
-            s.getRating(), s.getDepartment() == null ? null : s.getDepartment().getId());
     }
 }

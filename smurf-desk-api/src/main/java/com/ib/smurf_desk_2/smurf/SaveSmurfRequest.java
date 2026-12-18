@@ -35,4 +35,12 @@ public class SaveSmurfRequest {
 
     @Schema(description = "ID отдела; null, если отдел не назначен")
     private UUID departmentId;
+
+    @Size(max = 255)
+    @Schema(description = "Профессия смурфика", example = "Инженер")
+    private String profession;
+
+    public SaveSmurfRequest(String name, String login, LocalDate dateOfHire, Integer rating, UUID departmentId) {
+        this(name, login, dateOfHire, rating, departmentId, null);
+    }
 }

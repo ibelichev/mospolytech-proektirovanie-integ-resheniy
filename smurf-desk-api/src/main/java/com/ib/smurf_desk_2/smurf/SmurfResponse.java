@@ -25,4 +25,6 @@ public class SmurfResponse {
     private Integer rating;
 
     private UUID departmentId;
+
+    private String profession;
 }

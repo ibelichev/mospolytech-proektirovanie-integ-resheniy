@@ -14,7 +14,9 @@ import java.util.UUID;
 /** Клиент API v1. При ошибках HTTP выбрасывается RestClientResponseException. */
 public class SmurfDeskClient {
     private static final String SMURFS = "/api/v1/smurfs";
+
     private static final String DEPARTMENTS = "/api/v1/departments";
+
     private final RestClient restClient;
 
     public SmurfDeskClient(String baseUrl) {
@@ -48,6 +50,13 @@ public class SmurfDeskClient {
 
     public List<DepartmentResponse> listDepartments() {
         return restClient.get().uri(DEPARTMENTS).retrieve().body(new ParameterizedTypeReference<List<DepartmentResponse>>() {});
+    }
+
+    public List<SmurfResponse> listDepartmentSmurfs(UUID departmentId, String profession) {
+        return restClient.get()
+            .uri(builder -> builder.path(DEPARTMENTS + "/{departmentId}/smurfs")
+                .queryParam("profession", "{profession}").build(departmentId, profession))
+            .retrieve().body(new ParameterizedTypeReference<List<SmurfResponse>>() {});
     }
 
     public DepartmentResponse getDepartment(UUID id) {

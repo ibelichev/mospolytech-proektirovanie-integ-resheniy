@@ -23,6 +23,12 @@ public class SmurfDeskClient {
         this(RestClient.builder().baseUrl(baseUrl).build());
     }
 
+    public SmurfDeskClient(String baseUrl, String accessToken) {
+        this(RestClient.builder().baseUrl(baseUrl)
+            .defaultHeaders(headers -> headers.setBearerAuth(Objects.requireNonNull(accessToken, "accessToken")))
+            .build());
+    }
+
     /** Позволяет передать клиент с настроенными заголовками, таймаутами и авторизацией. */
     public SmurfDeskClient(RestClient restClient) {
         this.restClient = Objects.requireNonNull(restClient, "restClient");

@@ -22,16 +22,9 @@ public class SaveSmurfRequest {
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED)
     private String name;
 
-    @NotBlank
-    @Size(max = 255)
-    @Schema(requiredMode = Schema.RequiredMode.REQUIRED)
-    private String login;
-
     @NotNull
     @Schema(example = "2024-01-15", requiredMode = Schema.RequiredMode.REQUIRED)
     private LocalDate dateOfHire;
-
-    private Integer rating;
 
     @Schema(description = "ID отдела; null, если отдел не назначен")
     private UUID departmentId;
@@ -40,7 +33,4 @@ public class SaveSmurfRequest {
     @Schema(description = "Профессия смурфика", example = "Инженер")
     private String profession;
 
-    public SaveSmurfRequest(String name, String login, LocalDate dateOfHire, Integer rating, UUID departmentId) {
-        this(name, login, dateOfHire, rating, departmentId, null);
-    }
 }

@@ -48,6 +48,8 @@ public class SmurfService {
 
     public SmurfResponse create(SaveSmurfRequest request) {
         Smurf smurf = new Smurf();
+        smurf.setLogin("smurf-" + UUID.randomUUID());
+        smurf.setRating(0);
         apply(smurf, request);
         smurfs.saveAndFlush(smurf);
         return mapper.toResponse(smurf);

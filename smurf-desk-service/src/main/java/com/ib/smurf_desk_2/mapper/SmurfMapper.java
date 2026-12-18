@@ -15,6 +15,8 @@ public interface SmurfMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "personnelNumber", ignore = true)
+    @Mapping(target = "login", ignore = true)
+    @Mapping(target = "rating", ignore = true)
     @Mapping(target = "department", ignore = true)
     void updateEntity(SaveSmurfRequest request, @MappingTarget Smurf smurf);
 }

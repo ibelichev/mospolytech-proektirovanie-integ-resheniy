@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: smurf_desk
+      POSTGRES_USER: smurf
+      POSTGRES_PASSWORD: smurf_local_password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - smurf_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smurf -d smurf_desk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  smurf_postgres_data:

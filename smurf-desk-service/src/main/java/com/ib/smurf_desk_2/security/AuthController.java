@@ -1,5 +1,6 @@
 package com.ib.smurf_desk_2.security;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -32,6 +33,7 @@ public class AuthController {
         this.encoder = encoder;
     }
 
+    @SecurityRequirements
     @PostMapping("/login")
     public Map<String, String> login(@Valid @RequestBody LoginRequest request) {
         try {

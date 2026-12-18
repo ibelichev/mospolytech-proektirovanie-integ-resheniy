@@ -20,7 +20,7 @@ public class SaveSmurfRequestV3 {
     @NotBlank
     @Size(max = 255)
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED)
-    private String name;
+    private String smurfName;
 
     @NotNull
     @Schema(example = "2024-01-15", requiredMode = Schema.RequiredMode.REQUIRED)

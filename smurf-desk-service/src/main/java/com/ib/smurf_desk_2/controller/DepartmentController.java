@@ -4,6 +4,9 @@ import com.ib.smurf_desk_2.department.*;
 import com.ib.smurf_desk_2.service.DepartmentService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import org.hibernate.service.spi.InjectService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,12 +16,10 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/departments")
+@AllArgsConstructor
 public class DepartmentController {
-    private final DepartmentService service;
 
-    public DepartmentController(DepartmentService service) {
-        this.service = service;
-    }
+    private final DepartmentService service;
 
     @GetMapping
     @Operation(summary = "Список отделов")

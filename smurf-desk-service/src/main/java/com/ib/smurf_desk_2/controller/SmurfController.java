@@ -4,6 +4,7 @@ import com.ib.smurf_desk_2.smurf.*;
 import com.ib.smurf_desk_2.service.SmurfService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,12 +14,10 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/smurfs")
+@AllArgsConstructor
 public class SmurfController {
-    private final SmurfService service;
 
-    public SmurfController(SmurfService service) {
-        this.service = service;
-    }
+    private final SmurfService service;
 
     @GetMapping
     @Operation(summary = "Список смурфиков")
